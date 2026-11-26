@@ -7,6 +7,7 @@ The harness is one engine with many markets. Everything that differs between a m
 | Industry | Pack | A case is a… | Pays? | Surge events | Recovery |
 |---|---|---|---|---|---|
 | Insurance | `motor` | claim | yes | flood, storm, cyclone, hail | other driver's insurer |
+| Insurance | `two-wheeler` | claim | yes | flood | other rider's insurer |
 | Insurance | `home` | claim | yes | flood, storm, cyclone, hail | neighbour's insurer |
 | Insurance | `health` | claim (TPA reimbursement) | yes | none | none |
 | Insurance | `travel` | claim | yes | flight delay, trip cancellation | airline |

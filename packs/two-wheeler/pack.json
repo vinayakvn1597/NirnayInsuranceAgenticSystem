@@ -1,0 +1,84 @@
+{
+  "id": "two-wheeler",
+  "name": "Two-wheeler insurance",
+  "industry": "insurance",
+  "description": "Scooter and motorcycle damage, theft and flood claims.",
+  "org": "an insurer",
+  "context": "Two-wheeler claims are small and frequent. They come with a claim form, photos of the damage and a garage repair estimate; theft claims also need a police FIR. The vehicle registration on every document must match the claim. Repairs over ₹25,000 on a scooter are unusual and worth a closer look.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "policyholder",
+    "contract": "policy",
+    "contractNumber": "Policy number",
+    "asset": "Vehicle registration",
+    "category": "Cause of loss",
+    "eligibility": "Coverage",
+    "amount": "Amount claimed",
+    "payout": "payment",
+    "handler": "adjuster"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": ["collision", "skid", "theft", "flood", "fire", "other"],
+  "categoryHints": {
+    "collision": "collision|collided|hit|crash",
+    "skid": "skid|slipped|fell",
+    "theft": "theft|stolen|missing from",
+    "flood": "flood|water entered|submerged|waterlogg",
+    "fire": "fire|burn"
+  },
+  "documents": {
+    "types": [
+      { "type": "claim_form", "label": "Claim form" },
+      { "type": "photos", "label": "Photos of the damage" },
+      { "type": "repair_estimate", "label": "Repair estimate" },
+      { "type": "police_report", "label": "Police report (FIR)" }
+    ],
+    "required": ["claim_form", "photos", "repair_estimate"],
+    "byCategory": { "theft": ["police_report"] },
+    "totalMustMatch": ["repair_estimate"],
+    "assetIdMustMatch": true
+  },
+  "thresholds": { "fastTrackLimit": 25000, "siuThreshold": 0.7, "reviewThreshold": 0.3 },
+  "catEvent": { "categories": ["flood"] },
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "TW-2001", "customerId": "CU-201", "customerName": "Neha Pawar", "status": "active",
+      "start": "2026-04-01", "end": "2027-03-31", "covers": ["collision", "skid", "theft", "flood", "fire"],
+      "limit": 90000, "deductible": 1000, "details": { "vehicle": "Honda Activa 6G, 2024", "note": "made-up test policy" }
+    },
+    {
+      "number": "TW-2002", "customerId": "CU-202", "customerName": "Arif Shaikh", "status": "active",
+      "start": "2026-06-01", "end": "2027-05-31", "covers": ["collision", "skid"],
+      "limit": 150000, "deductible": 1500, "details": { "vehicle": "Royal Enfield Classic 350, 2025", "note": "made-up test policy" }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app", "customerId": "CU-201", "customerName": "Neha Pawar", "policyNumber": "TW-2001",
+      "line": "two-wheeler", "region": "Pune", "incidentDate": "2026-11-20", "assetId": "MH12-QR-7781",
+      "description": "Scooter skidded on a wet road; front panel, mirror and indicator broken.",
+      "amountClaimed": 8500, "currency": "INR",
+      "documents": [
+        { "type": "claim_form", "content": "Claim form signed 2026-11-20, vehicle MH12-QR-7781." },
+        { "type": "photos", "content": "Photos of MH12-QR-7781: cracked front panel, broken left mirror and indicator." },
+        { "type": "repair_estimate", "content": "Garage estimate for MH12-QR-7781: front panel, mirror, indicator, labour. Total ₹8,500." }
+      ],
+      "phone": "+91-98220-20101", "payeeAccount": "****2201"
+    },
+    {
+      "channel": "email", "customerId": "CU-202", "customerName": "Arif Shaikh", "policyNumber": "TW-2002",
+      "line": "two-wheeler", "region": "Mumbai", "incidentDate": "2026-11-15", "assetId": "MH02-KT-3390",
+      "description": "Motorcycle hit by a car at a signal; fuel tank, fork and front wheel damaged.",
+      "amountClaimed": 42000, "currency": "INR",
+      "documents": [
+        { "type": "claim_form", "content": "Claim form for MH02-KT-3390, collision 2026-11-15." },
+        { "type": "photos", "content": "Photos of MH02-KT-3390: dented fuel tank, bent front fork, damaged wheel." },
+        { "type": "repair_estimate", "content": "Authorised service centre estimate for MH02-KT-3390. Total ₹42,000." }
+      ],
+      "phone": "+91-98190-20202", "payeeAccount": "****2202"
+    }
+  ]
+}

@@ -83,11 +83,11 @@ for (let i = 0; i < COUNT; i++) {
     ...(ring ? { phone: "+91-9000099999", payeeAccount: "****9999" } : { phone: `+91-90000${n.padStart(5, "0")}`, payeeAccount: `****${n}` }),
     amountClaimed: amount,
     language: pick(LANGS),
-    // About one case in seven arrives with a document missing. Images are shared between
-    // samples, so most demo cases drop the file (the fraud check rightly flags reused photos)
-    // and about one in twelve keeps it, to give the fraud screen something to catch.
+    // About one case in seven arrives with a document missing. Demo cases never carry the
+    // samples' image files: a live demo submits those samples, and the fraud agent would rightly
+    // flag a photo already used by a demo case. The fraud ring is caught by its shared phone and account.
     documents: (rand() < 0.15 ? sample.documents.slice(1) : sample.documents)
-      .map((d) => (d.file && !ring && rand() > 0.08 ? { type: d.type, content: `${d.type.replaceAll("_", " ")} for ${assetId}, total ₹${amount}` } : d)),
+      .map((d) => (d.file ? { type: d.type, content: `${d.type.replaceAll("_", " ")} for ${assetId}, total ₹${amount}` } : d)),
   };
 
   let state = await processClaim(claim, { queueDepth: spike ? 60 : 5 });
