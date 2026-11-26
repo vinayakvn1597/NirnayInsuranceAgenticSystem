@@ -1,0 +1,14 @@
+{
+  "priorClaims": [
+    {
+      "id": "C-0907",
+      "customerId": "CU-77",
+      "customerName": "R. Mehta",
+      "assetId": "MH12-AB-4455",
+      "incidentDate": "2026-11-02",
+      "amount": 39000,
+      "phone": "+91-98220-55110",
+      "payeeAccount": "****4417"
+    }
+  ]
+}

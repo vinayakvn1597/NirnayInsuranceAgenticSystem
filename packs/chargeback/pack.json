@@ -1,0 +1,206 @@
+{
+  "id": "chargeback",
+  "name": "Card disputes (chargebacks)",
+  "industry": "banking",
+  "description": "Cardholder disputes: unauthorised transactions, goods not received, duplicate charges.",
+  "org": "a bank",
+  "context": "A card dispute asks the bank to refund a transaction. The transaction date is the incident date and must be within 120 days. The bank refunds the cardholder and then tries to recover the money from the merchant's bank through the card network (a chargeback). Unauthorised transactions need a fraud declaration; merchant disputes need proof the cardholder tried the merchant first.",
+  "terms": {
+    "case": "dispute",
+    "cases": "disputes",
+    "customer": "cardholder",
+    "contract": "card account",
+    "contractNumber": "Card account",
+    "asset": "Transaction reference",
+    "category": "Dispute reason",
+    "eligibility": "Eligibility",
+    "amount": "Amount disputed",
+    "payout": "refund",
+    "handler": "disputes analyst"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "unauthorised",
+    "goods_not_received",
+    "not_as_described",
+    "duplicate_charge",
+    "cancelled_subscription",
+    "other"
+  ],
+  "categoryHints": {
+    "unauthorised": "did not make|didn.t make|unauthori|not me|fraud",
+    "duplicate_charge": "twice|duplicate|charged two",
+    "cancelled_subscription": "cancel.*subscription|subscription.*cancel",
+    "goods_not_received": "never (arrived|received|delivered)|not received",
+    "not_as_described": "not as described|fake|damaged|wrong item"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "dispute_form",
+        "label": "Dispute form"
+      },
+      {
+        "type": "card_statement",
+        "label": "Card statement"
+      },
+      {
+        "type": "receipt",
+        "label": "Receipt or order confirmation"
+      },
+      {
+        "type": "merchant_correspondence",
+        "label": "Messages with the merchant"
+      },
+      {
+        "type": "cancellation_proof",
+        "label": "Proof of cancellation"
+      },
+      {
+        "type": "fraud_declaration",
+        "label": "Fraud declaration"
+      }
+    ],
+    "required": [
+      "dispute_form",
+      "card_statement"
+    ],
+    "byCategory": {
+      "unauthorised": [
+        "fraud_declaration"
+      ],
+      "goods_not_received": [
+        "receipt",
+        "merchant_correspondence"
+      ],
+      "not_as_described": [
+        "receipt",
+        "merchant_correspondence"
+      ],
+      "cancelled_subscription": [
+        "cancellation_proof"
+      ]
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": false
+  },
+  "thresholds": {
+    "fastTrackLimit": 3000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": {
+    "categories": [
+      "unauthorised"
+    ]
+  },
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "CA-4417",
+      "customerId": "CU-71",
+      "customerName": "Ishaan Gupta",
+      "status": "active",
+      "start": "2022-01-10",
+      "end": "2030-01-31",
+      "covers": [
+        "unauthorised",
+        "goods_not_received",
+        "not_as_described",
+        "duplicate_charge",
+        "cancelled_subscription"
+      ],
+      "limit": 100000,
+      "deductible": 0
+    },
+    {
+      "number": "CA-5520",
+      "customerId": "CU-72",
+      "customerName": "Neha Kapoor",
+      "status": "active",
+      "start": "2024-05-01",
+      "end": "2031-05-31",
+      "covers": [
+        "unauthorised",
+        "goods_not_received",
+        "not_as_described",
+        "duplicate_charge",
+        "cancelled_subscription"
+      ],
+      "limit": 50000,
+      "deductible": 0
+    },
+    {
+      "number": "CA-6603",
+      "customerId": "CU-73",
+      "customerName": "Vivek Rao",
+      "status": "closed",
+      "start": "2019-02-01",
+      "end": "2026-02-01",
+      "covers": [
+        "unauthorised"
+      ],
+      "limit": 30000,
+      "deductible": 0
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app",
+      "customerId": "CU-71",
+      "customerName": "Ishaan Gupta",
+      "policyNumber": "CA-4417",
+      "line": "chargeback",
+      "region": "Delhi",
+      "incidentDate": "2026-11-19",
+      "assetId": "TXN-88412093",
+      "description": "I did not make this payment of ₹2,400 to an online electronics store; my card was with me.",
+      "amountClaimed": 2400,
+      "currency": "INR",
+      "phone": "+91-98111-70071",
+      "documents": [
+        {
+          "type": "dispute_form",
+          "content": "Dispute form 2026-11-21, Ishaan Gupta, card CA-4417, transaction TXN-88412093 ₹2,400 on 2026-11-19, unauthorised."
+        },
+        {
+          "type": "card_statement",
+          "content": "Statement CA-4417: 2026-11-19 TXN-88412093 GADGETHUB ONLINE ₹2,400."
+        },
+        {
+          "type": "fraud_declaration",
+          "content": "I, Ishaan Gupta, declare I did not authorise transaction TXN-88412093 and still hold my card. Signed 2026-11-21."
+        }
+      ]
+    },
+    {
+      "channel": "portal",
+      "customerId": "CU-72",
+      "customerName": "Neha Kapoor",
+      "policyNumber": "CA-5520",
+      "line": "chargeback",
+      "region": "Mumbai",
+      "incidentDate": "2026-10-30",
+      "assetId": "TXN-77300121",
+      "description": "Paid ₹1,800 for a jacket that never arrived; the shop stopped replying.",
+      "amountClaimed": 1800,
+      "currency": "INR",
+      "phone": "+91-98111-70072",
+      "documents": [
+        {
+          "type": "dispute_form",
+          "content": "Dispute form 2026-11-22, Neha Kapoor, card CA-5520, transaction TXN-77300121 ₹1,800 on 2026-10-30, goods not received."
+        },
+        {
+          "type": "card_statement",
+          "content": "Statement CA-5520: 2026-10-30 TXN-77300121 STYLEKART ₹1,800."
+        },
+        {
+          "type": "receipt",
+          "content": "Order SK-55102, 2026-10-30, winter jacket, ₹1,800 delivery by 2026-11-06."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "id": "loan-kyc",
+  "name": "Loan and KYC checks",
+  "industry": "banking",
+  "description": "Loan applications and account opening: identity, address and income documents checked before a credit officer decides.",
+  "org": "a bank",
+  "context": "Know-your-customer (KYC) and loan checks: the name, date of birth and address must agree across the application, identity proof and address proof. Income proof must support the amount requested. Watch for payslips or statements reused from another application, and one identity used by different applicants. Nothing is paid out here; the outcome is approve or reject.",
+  "terms": {
+    "case": "application",
+    "cases": "applications",
+    "customer": "applicant",
+    "contract": "pre-approved offer",
+    "contractNumber": "Offer number",
+    "asset": "PAN (identity number)",
+    "category": "Application type",
+    "eligibility": "Eligibility",
+    "amount": "Amount requested",
+    "payout": "approval",
+    "handler": "credit officer"
+  },
+  "money": false,
+  "currency": "INR",
+  "categories": [
+    "personal_loan",
+    "home_loan",
+    "account_opening",
+    "other"
+  ],
+  "categoryHints": {
+    "home_loan": "home loan|house|flat|property",
+    "personal_loan": "personal loan|wedding|medical|renovation",
+    "account_opening": "open (an |a )?account|savings account"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "application_form",
+        "label": "Application form"
+      },
+      {
+        "type": "identity_proof",
+        "label": "Identity proof"
+      },
+      {
+        "type": "address_proof",
+        "label": "Address proof"
+      },
+      {
+        "type": "income_proof",
+        "label": "Income proof (payslips)"
+      },
+      {
+        "type": "bank_statement",
+        "label": "Bank statement"
+      },
+      {
+        "type": "property_papers",
+        "label": "Property papers"
+      }
+    ],
+    "required": [
+      "application_form",
+      "identity_proof",
+      "address_proof"
+    ],
+    "byCategory": {
+      "personal_loan": [
+        "income_proof",
+        "bank_statement"
+      ],
+      "home_loan": [
+        "income_proof",
+        "bank_statement",
+        "property_papers"
+      ]
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": false
+  },
+  "thresholds": {
+    "fastTrackLimit": 50000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": false,
+  "contracts": [
+    {
+      "number": "OF-3101",
+      "customerId": "CU-81",
+      "customerName": "Aditi Kulkarni",
+      "status": "active",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "covers": [
+        "personal_loan",
+        "account_opening"
+      ],
+      "limit": 80000,
+      "deductible": 0,
+      "details": {
+        "declaredMonthlyIncome": 14000
+      }
+    },
+    {
+      "number": "OF-3102",
+      "customerId": "CU-82",
+      "customerName": "Manish Desai",
+      "status": "active",
+      "start": "2026-10-15",
+      "end": "2027-01-15",
+      "covers": [
+        "home_loan",
+        "personal_loan"
+      ],
+      "limit": 900000,
+      "deductible": 0,
+      "details": {
+        "declaredMonthlyIncome": 32000
+      }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app",
+      "customerId": "CU-81",
+      "customerName": "Aditi Kulkarni",
+      "policyNumber": "OF-3101",
+      "line": "loan-kyc",
+      "region": "Pune",
+      "incidentDate": "2026-11-24",
+      "assetId": "PAN-ABCPK1234F",
+      "description": "Personal loan of ₹40,000 for home renovation.",
+      "amountClaimed": 40000,
+      "currency": "INR",
+      "phone": "+91-98111-80081",
+      "documents": [
+        {
+          "type": "application_form",
+          "content": "Application 2026-11-24, Aditi Kulkarni, born 1994-03-12, PAN-ABCPK1234F, personal loan ₹40,000 24 months."
+        },
+        {
+          "type": "identity_proof",
+          "content": "PAN card PAN-ABCPK1234F, Aditi Kulkarni, born 1994-03-12."
+        },
+        {
+          "type": "address_proof",
+          "content": "Electricity bill October 2026, Aditi Kulkarni, Flat 12, Kothrud, Pune."
+        },
+        {
+          "type": "income_proof",
+          "content": "Payslips Aug-Oct 2026, Aditi Kulkarni, net ₹14,000 a month."
+        },
+        {
+          "type": "bank_statement",
+          "content": "Statement Aug-Oct 2026, Aditi Kulkarni: salary credits ₹14,000 monthly."
+        }
+      ]
+    }
+  ]
+}

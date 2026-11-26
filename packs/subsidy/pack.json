@@ -1,0 +1,155 @@
+{
+  "id": "subsidy",
+  "name": "Government subsidies",
+  "industry": "government",
+  "description": "Farmer subsidy applications for drip irrigation, solar pumps and farm machinery.",
+  "org": "a state agriculture department",
+  "context": "Subsidy applications reimburse part of what a registered farmer spent on approved equipment. The land record, invoice and installation photos must name the same farmer, plot and equipment. One plot may receive a subsidy for the same component only once. The subsidy is capped by the scheme limit and paid to the bank account in the passbook.",
+  "terms": {
+    "case": "subsidy application",
+    "cases": "subsidy applications",
+    "customer": "beneficiary",
+    "contract": "scheme registration",
+    "contractNumber": "Registration number",
+    "asset": "Land survey number",
+    "category": "Scheme component",
+    "eligibility": "Eligibility",
+    "amount": "Subsidy requested",
+    "payout": "subsidy",
+    "handler": "scheme officer"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "drip_irrigation",
+    "solar_pump",
+    "farm_machinery",
+    "other"
+  ],
+  "categoryHints": {
+    "drip_irrigation": "drip|sprinkler|micro.?irrigation",
+    "solar_pump": "solar|pump",
+    "farm_machinery": "tractor|tiller|harvester|machine"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "application_form",
+        "label": "Application form"
+      },
+      {
+        "type": "land_record",
+        "label": "Land record (7/12 extract)"
+      },
+      {
+        "type": "purchase_invoice",
+        "label": "Purchase invoice"
+      },
+      {
+        "type": "installation_photos",
+        "label": "Installation photos"
+      },
+      {
+        "type": "bank_passbook",
+        "label": "Bank passbook"
+      }
+    ],
+    "required": [
+      "application_form",
+      "land_record",
+      "purchase_invoice",
+      "bank_passbook"
+    ],
+    "byCategory": {
+      "drip_irrigation": [
+        "installation_photos"
+      ],
+      "solar_pump": [
+        "installation_photos"
+      ]
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 15000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": false,
+  "contracts": [
+    {
+      "number": "SR-4401",
+      "customerId": "CU-111",
+      "customerName": "Ramesh Gaikwad",
+      "status": "active",
+      "start": "2026-04-01",
+      "end": "2027-03-31",
+      "covers": [
+        "drip_irrigation",
+        "solar_pump"
+      ],
+      "limit": 25000,
+      "deductible": 0,
+      "details": {
+        "subsidyShare": 0.55
+      }
+    },
+    {
+      "number": "SR-4402",
+      "customerId": "CU-112",
+      "customerName": "Sunita Wagh",
+      "status": "active",
+      "start": "2026-04-01",
+      "end": "2027-03-31",
+      "covers": [
+        "drip_irrigation",
+        "farm_machinery"
+      ],
+      "limit": 30000,
+      "deductible": 0,
+      "details": {
+        "subsidyShare": 0.5
+      }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "adviser",
+      "customerId": "CU-111",
+      "customerName": "Ramesh Gaikwad",
+      "policyNumber": "SR-4401",
+      "line": "subsidy",
+      "region": "Ahmednagar",
+      "incidentDate": "2026-11-10",
+      "assetId": "SRV-AHM-212/5",
+      "description": "Drip irrigation installed on 2 acres of pomegranate; claiming the 55% subsidy.",
+      "amountClaimed": 13200,
+      "currency": "INR",
+      "phone": "+91-98111-11111",
+      "documents": [
+        {
+          "type": "application_form",
+          "content": "Application 2026-11-12, Ramesh Gaikwad, registration SR-4401, plot SRV-AHM-212/5, drip irrigation, subsidy ₹13,200."
+        },
+        {
+          "type": "land_record",
+          "content": "7/12 extract SRV-AHM-212/5, owner Ramesh Gaikwad, 2.1 acres."
+        },
+        {
+          "type": "purchase_invoice",
+          "content": "Invoice 2026-11-08, Jain Irrigation dealer, Ramesh Gaikwad, drip system for SRV-AHM-212/5, ₹24,000."
+        },
+        {
+          "type": "installation_photos",
+          "content": "Photos of the drip lines installed across the pomegranate plot SRV-AHM-212/5."
+        },
+        {
+          "type": "bank_passbook",
+          "content": "Passbook, Ramesh Gaikwad, account ****2290, Bank of Maharashtra."
+        }
+      ]
+    }
+  ]
+}

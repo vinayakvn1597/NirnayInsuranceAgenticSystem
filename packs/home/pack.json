@@ -1,0 +1,140 @@
+{
+  "id": "home",
+  "name": "Home insurance",
+  "industry": "insurance",
+  "description": "Buildings and contents: flood, storm, fire, theft and escape of water.",
+  "org": "an insurer",
+  "context": "Home claims come with a claim form, photos of the damage and a contractor's estimate. The property id on every document must match the claim.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "policyholder",
+    "contract": "policy",
+    "contractNumber": "Policy number",
+    "category": "Cause of loss",
+    "eligibility": "Coverage",
+    "amount": "Amount claimed",
+    "payout": "payment",
+    "handler": "adjuster",
+    "asset": "Property id"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "fire",
+    "flood",
+    "storm",
+    "cyclone",
+    "hail",
+    "theft",
+    "vandalism",
+    "escape_of_water",
+    "other"
+  ],
+  "categoryHints": {
+    "flood": "flood|water entered|waterlogg",
+    "escape_of_water": "leak|burst pipe|seep",
+    "theft": "theft|stolen|burglar|broken into",
+    "fire": "fire|burn|smoke",
+    "storm": "storm|cyclone|wind|roof"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "photos",
+        "label": "Photos of the damage"
+      },
+      {
+        "type": "contractor_estimate",
+        "label": "Contractor's estimate"
+      },
+      {
+        "type": "police_report",
+        "label": "Police report (FIR)"
+      },
+      {
+        "type": "fire_brigade_report",
+        "label": "Fire brigade report"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "photos",
+      "contractor_estimate"
+    ],
+    "byCategory": {
+      "theft": [
+        "police_report"
+      ],
+      "fire": [
+        "fire_brigade_report"
+      ]
+    },
+    "totalMustMatch": [
+      "contractor_estimate"
+    ],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 50000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": {
+    "categories": [
+      "flood",
+      "storm",
+      "cyclone",
+      "hail"
+    ]
+  },
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "PH-2002",
+      "customerId": "CU-02",
+      "customerName": "David Fernandes",
+      "status": "active",
+      "start": "2026-04-01",
+      "end": "2027-03-31",
+      "covers": [
+        "flood",
+        "storm",
+        "fire"
+      ],
+      "limit": 3000000,
+      "deductible": 10000
+    }
+  ],
+  "samples": [
+    {
+      "channel": "adviser",
+      "customerId": "CU-02",
+      "customerName": "David Fernandes",
+      "policyNumber": "PH-2002",
+      "line": "home",
+      "region": "Mumbai",
+      "incidentDate": "2026-07-14",
+      "assetId": "PROP-MUM-7781",
+      "description": "Monsoon flood water entered the ground floor; flooring and kitchen units ruined.",
+      "amountClaimed": 180000,
+      "currency": "INR",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form via adviser, property PROP-MUM-7781, flood on 2026-07-14."
+        },
+        {
+          "type": "photos",
+          "content": "12 photos of water damage to floor and kitchen."
+        }
+      ],
+      "phone": "+91-99200-77810",
+      "payeeAccount": "****7781"
+    }
+  ]
+}

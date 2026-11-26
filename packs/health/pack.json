@@ -1,0 +1,204 @@
+{
+  "id": "health",
+  "name": "Health insurance (TPA)",
+  "industry": "insurance",
+  "description": "Hospitalisation and day-care reimbursement claims, as handled by a third-party administrator.",
+  "org": "a health insurer's third-party administrator (TPA)",
+  "context": "Health claims are reimbursement claims after treatment. The discharge summary and the hospital bill must name the same patient, hospital and admission dates as the claim. Watch for non-payable items (toiletries, registration fees), room-rent above the policy cap, bills that do not add up, and a planned outpatient procedure billed as an admission.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "member",
+    "contract": "health policy",
+    "contractNumber": "Policy number",
+    "category": "Treatment type",
+    "eligibility": "Coverage",
+    "amount": "Bill amount",
+    "payout": "reimbursement",
+    "handler": "medical claims assessor",
+    "asset": "Patient (member) id"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "hospitalisation",
+    "day_care",
+    "maternity",
+    "outpatient",
+    "cosmetic",
+    "dental",
+    "other"
+  ],
+  "categoryHints": {
+    "maternity": "deliver|pregnan|matern",
+    "day_care": "day care|cataract|dialysis|chemotherapy",
+    "cosmetic": "cosmetic|aesthetic",
+    "dental": "dental|tooth",
+    "outpatient": "consultation|opd|outpatient",
+    "hospitalisation": "admitted|hospitali|surgery|ward|icu"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "discharge_summary",
+        "label": "Discharge summary"
+      },
+      {
+        "type": "hospital_bill",
+        "label": "Final hospital bill"
+      },
+      {
+        "type": "prescription",
+        "label": "Prescription"
+      },
+      {
+        "type": "diagnostic_reports",
+        "label": "Diagnostic reports"
+      },
+      {
+        "type": "pre_auth_approval",
+        "label": "Pre-authorisation approval"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "discharge_summary",
+      "hospital_bill"
+    ],
+    "byCategory": {
+      "hospitalisation": [
+        "diagnostic_reports"
+      ],
+      "maternity": [
+        "diagnostic_reports"
+      ]
+    },
+    "totalMustMatch": [
+      "hospital_bill"
+    ],
+    "assetIdMustMatch": false
+  },
+  "thresholds": {
+    "fastTrackLimit": 20000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": false,
+  "contracts": [
+    {
+      "number": "HP-5001",
+      "customerId": "CU-11",
+      "customerName": "Priya Nair",
+      "status": "active",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "covers": [
+        "hospitalisation",
+        "day_care",
+        "maternity"
+      ],
+      "limit": 500000,
+      "deductible": 0,
+      "details": {
+        "roomRentCapPerDay": 1500
+      }
+    },
+    {
+      "number": "HP-5002",
+      "customerId": "CU-12",
+      "customerName": "Arjun Shah",
+      "status": "active",
+      "start": "2026-04-01",
+      "end": "2027-03-31",
+      "covers": [
+        "hospitalisation",
+        "day_care"
+      ],
+      "limit": 200000,
+      "deductible": 5000,
+      "details": {
+        "roomRentCapPerDay": 1000
+      }
+    },
+    {
+      "number": "HP-5003",
+      "customerId": "CU-13",
+      "customerName": "Meera Iyer",
+      "status": "lapsed",
+      "start": "2025-06-01",
+      "end": "2026-05-31",
+      "covers": [
+        "hospitalisation"
+      ],
+      "limit": 150000,
+      "deductible": 2500
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app",
+      "customerId": "CU-12",
+      "customerName": "Arjun Shah",
+      "policyNumber": "HP-5002",
+      "line": "health",
+      "region": "Pune",
+      "incidentDate": "2026-11-15",
+      "assetId": "MEM-CU-12",
+      "description": "Admitted for 3 days with dengue fever; platelet monitoring and IV fluids.",
+      "amountClaimed": 18500,
+      "currency": "INR",
+      "phone": "+91-98111-20012",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form signed 2026-11-19 by Arjun Shah, member MEM-CU-12, hospitalisation 2026-11-15 to 2026-11-18."
+        },
+        {
+          "type": "discharge_summary",
+          "content": "Ruby Hall Clinic, Pune. Patient Arjun Shah. Admitted 2026-11-15, discharged 2026-11-18. Diagnosis: dengue fever with thrombocytopenia."
+        },
+        {
+          "type": "hospital_bill",
+          "content": "Ruby Hall Clinic final bill, Arjun Shah, 2026-11-15 to 2026-11-18: room 3 days x ₹950 = ₹2,850, investigations ₹6,400, medicines ₹5,250, nursing ₹4,000. Total ₹18,500."
+        },
+        {
+          "type": "diagnostic_reports",
+          "content": "NS1 antigen positive 2026-11-15; platelets 62,000 on 2026-11-16."
+        }
+      ]
+    },
+    {
+      "channel": "portal",
+      "customerId": "CU-11",
+      "customerName": "Priya Nair",
+      "policyNumber": "HP-5001",
+      "line": "health",
+      "region": "Mumbai",
+      "incidentDate": "2026-11-08",
+      "assetId": "MEM-CU-11",
+      "description": "Cataract surgery on the left eye as a day-care procedure.",
+      "amountClaimed": 14000,
+      "currency": "INR",
+      "phone": "+91-98111-20011",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form signed 2026-11-10 by Priya Nair, member MEM-CU-11, day-care cataract surgery 2026-11-08."
+        },
+        {
+          "type": "discharge_summary",
+          "content": "Sight Eye Hospital, Mumbai. Patient Priya Nair. Day care 2026-11-08. Left eye phacoemulsification with IOL."
+        },
+        {
+          "type": "hospital_bill",
+          "content": "Sight Eye Hospital bill, Priya Nair, 2026-11-08: surgery package ₹12,500, lens ₹1,500. Total ₹14,000."
+        }
+      ]
+    }
+  ]
+}

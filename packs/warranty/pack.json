@@ -1,0 +1,147 @@
+{
+  "id": "warranty",
+  "name": "Product warranty and returns",
+  "industry": "retail",
+  "description": "Manufacturer warranty claims: repair, replace or refund for faulty products.",
+  "org": "a consumer-electronics manufacturer",
+  "context": "Warranty claims cover manufacturing defects and dead-on-arrival products within the warranty period. Accidental damage and wear and tear are not covered. The serial number on the invoice, photos and service report must match the claim. Faulty components can be charged back to the supplier.",
+  "terms": {
+    "case": "warranty claim",
+    "cases": "warranty claims",
+    "customer": "customer",
+    "contract": "warranty",
+    "contractNumber": "Warranty number",
+    "asset": "Serial number",
+    "category": "Fault type",
+    "eligibility": "Warranty cover",
+    "amount": "Product price",
+    "payout": "replacement or refund",
+    "handler": "warranty analyst"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "manufacturing_defect",
+    "dead_on_arrival",
+    "accidental_damage",
+    "wear_and_tear",
+    "other"
+  ],
+  "categoryHints": {
+    "dead_on_arrival": "out of the box|on arrival|never worked|first day",
+    "accidental_damage": "dropped|fell|spill|crack",
+    "manufacturing_defect": "stopped working|stopped spinning|fault|defect|error|won.t|overheat|noise",
+    "wear_and_tear": "worn out|wear and tear|years of use"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "purchase_invoice",
+        "label": "Purchase invoice"
+      },
+      {
+        "type": "photos",
+        "label": "Photos of the product"
+      },
+      {
+        "type": "service_report",
+        "label": "Service centre report"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "purchase_invoice",
+      "photos"
+    ],
+    "byCategory": {
+      "manufacturing_defect": [
+        "service_report"
+      ]
+    },
+    "totalMustMatch": [
+      "purchase_invoice"
+    ],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 4000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "WR-2201",
+      "customerId": "CU-91",
+      "customerName": "Tanvi Bhat",
+      "status": "active",
+      "start": "2026-02-14",
+      "end": "2027-02-13",
+      "covers": [
+        "manufacturing_defect",
+        "dead_on_arrival"
+      ],
+      "limit": 6500,
+      "deductible": 0,
+      "details": {
+        "product": "Washing machine WM-7K"
+      }
+    },
+    {
+      "number": "WR-2202",
+      "customerId": "CU-92",
+      "customerName": "Karan Malhotra",
+      "status": "active",
+      "start": "2026-11-10",
+      "end": "2027-11-09",
+      "covers": [
+        "manufacturing_defect",
+        "dead_on_arrival"
+      ],
+      "limit": 3800,
+      "deductible": 0,
+      "details": {
+        "product": "Air fryer AF-5"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "portal",
+      "customerId": "CU-91",
+      "customerName": "Tanvi Bhat",
+      "policyNumber": "WR-2201",
+      "line": "warranty",
+      "region": "Hyderabad",
+      "incidentDate": "2026-11-17",
+      "assetId": "SN-WM7K-22019931",
+      "description": "Washing machine stopped spinning and shows error E21; nine months old.",
+      "amountClaimed": 6500,
+      "currency": "INR",
+      "phone": "+91-98111-90091",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form 2026-11-18, Tanvi Bhat, washing machine SN-WM7K-22019931, fault E21."
+        },
+        {
+          "type": "purchase_invoice",
+          "content": "Invoice 2026-02-14, Tanvi Bhat, WM-7K SN-WM7K-22019931, ₹6,500."
+        },
+        {
+          "type": "photos",
+          "content": "Photo of the display showing error E21 on SN-WM7K-22019931."
+        },
+        {
+          "type": "service_report",
+          "content": "Service report 2026-11-19: drain pump motor failed, manufacturing defect, SN-WM7K-22019931."
+        }
+      ]
+    }
+  ]
+}

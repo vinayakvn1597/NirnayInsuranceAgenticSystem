@@ -1,0 +1,206 @@
+{
+  "id": "travel",
+  "name": "Travel insurance",
+  "industry": "insurance",
+  "description": "Flight delay, trip cancellation, lost baggage and medical emergencies abroad.",
+  "org": "an insurer",
+  "context": "Travel claims depend on the booking and on proof from the airline or provider (delay letters, property irregularity reports). Amounts are usually small; speed matters. Airline compensation already received must be deducted, and the airline may owe the insurer for delays it caused.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "traveller",
+    "contract": "travel policy",
+    "contractNumber": "Policy number",
+    "category": "Claim type",
+    "eligibility": "Coverage",
+    "amount": "Amount claimed",
+    "payout": "payment",
+    "handler": "adjuster",
+    "asset": "Booking reference"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "flight_delay",
+    "trip_cancellation",
+    "baggage_loss",
+    "baggage_delay",
+    "medical_emergency",
+    "passport_loss",
+    "other"
+  ],
+  "categoryHints": {
+    "flight_delay": "delay|delayed",
+    "trip_cancellation": "cancel",
+    "baggage_loss": "lost (bag|luggage|baggage)|baggage (was )?lost|never arrived",
+    "baggage_delay": "bag(gage)? (arrived|delivered) late|delayed bag",
+    "medical_emergency": "hospital|doctor|injur|ill",
+    "passport_loss": "passport"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "booking_confirmation",
+        "label": "Booking confirmation"
+      },
+      {
+        "type": "airline_letter",
+        "label": "Airline delay or cancellation letter"
+      },
+      {
+        "type": "property_irregularity_report",
+        "label": "Property irregularity report (PIR)"
+      },
+      {
+        "type": "receipts",
+        "label": "Receipts"
+      },
+      {
+        "type": "medical_report",
+        "label": "Medical report"
+      },
+      {
+        "type": "police_report",
+        "label": "Police report"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "booking_confirmation"
+    ],
+    "byCategory": {
+      "flight_delay": [
+        "airline_letter"
+      ],
+      "trip_cancellation": [
+        "receipts"
+      ],
+      "baggage_loss": [
+        "property_irregularity_report",
+        "receipts"
+      ],
+      "baggage_delay": [
+        "property_irregularity_report",
+        "receipts"
+      ],
+      "medical_emergency": [
+        "medical_report",
+        "receipts"
+      ],
+      "passport_loss": [
+        "police_report"
+      ]
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": false
+  },
+  "thresholds": {
+    "fastTrackLimit": 10000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": {
+    "categories": [
+      "flight_delay",
+      "trip_cancellation"
+    ]
+  },
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "TP-6001",
+      "customerId": "CU-31",
+      "customerName": "Kavya Menon",
+      "status": "active",
+      "start": "2026-11-01",
+      "end": "2026-11-30",
+      "covers": [
+        "flight_delay",
+        "trip_cancellation",
+        "baggage_loss",
+        "baggage_delay",
+        "medical_emergency",
+        "passport_loss"
+      ],
+      "limit": 100000,
+      "deductible": 0,
+      "details": {
+        "delayBenefitPer6Hours": 1000
+      }
+    },
+    {
+      "number": "TP-6002",
+      "customerId": "CU-32",
+      "customerName": "Nikhil Rao",
+      "status": "active",
+      "start": "2026-11-15",
+      "end": "2026-12-15",
+      "covers": [
+        "flight_delay",
+        "baggage_loss",
+        "baggage_delay",
+        "medical_emergency"
+      ],
+      "limit": 250000,
+      "deductible": 500
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app",
+      "customerId": "CU-31",
+      "customerName": "Kavya Menon",
+      "policyNumber": "TP-6001",
+      "line": "travel",
+      "region": "Mumbai",
+      "incidentDate": "2026-11-21",
+      "assetId": "BK-7Q2LXA",
+      "description": "Flight to Singapore delayed by 13 hours because of a technical fault.",
+      "amountClaimed": 2000,
+      "currency": "INR",
+      "phone": "+91-98111-30031",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form signed 2026-11-22 by Kavya Menon, booking BK-7Q2LXA, flight delay 2026-11-21."
+        },
+        {
+          "type": "booking_confirmation",
+          "content": "Booking BK-7Q2LXA, Kavya Menon, BOM-SIN 2026-11-21 08:10."
+        },
+        {
+          "type": "airline_letter",
+          "content": "Airline letter: flight BOM-SIN of 2026-11-21 departed 21:25, 13 hours 15 minutes late, technical fault."
+        }
+      ]
+    },
+    {
+      "channel": "portal",
+      "customerId": "CU-32",
+      "customerName": "Nikhil Rao",
+      "policyNumber": "TP-6002",
+      "line": "travel",
+      "region": "Delhi",
+      "incidentDate": "2026-11-20",
+      "assetId": "BK-9M4RTD",
+      "description": "Checked bag lost on the flight to London; never arrived.",
+      "amountClaimed": 9000,
+      "currency": "INR",
+      "phone": "+91-98111-30032",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form signed 2026-11-24 by Nikhil Rao, booking BK-9M4RTD, baggage lost 2026-11-20."
+        },
+        {
+          "type": "booking_confirmation",
+          "content": "Booking BK-9M4RTD, Nikhil Rao, DEL-LHR 2026-11-20."
+        }
+      ]
+    }
+  ]
+}

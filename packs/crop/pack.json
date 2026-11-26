@@ -1,0 +1,184 @@
+{
+  "id": "crop",
+  "name": "Crop insurance (parametric)",
+  "industry": "insurance",
+  "description": "Weather-index cover for farmers: pays automatically when rainfall crosses a trigger, with no claim form.",
+  "org": "an insurer",
+  "context": "Parametric crop cover pays when a weather index for the farmer's district crosses a trigger. Claims are raised by the trigger engine, not by farmers, and need no documents; the weather data is the evidence. Checks are about the policy (active, right district, crop season) and duplicate enrolment of the same plot.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "farmer",
+    "contract": "crop policy",
+    "contractNumber": "Policy number",
+    "category": "Weather trigger",
+    "eligibility": "Coverage",
+    "amount": "Payout due",
+    "payout": "payout",
+    "handler": "adjuster",
+    "asset": "Farm plot (survey number)"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "excess_rainfall",
+    "rainfall_deficit"
+  ],
+  "categoryHints": {
+    "excess_rainfall": "excess|heavy rain",
+    "rainfall_deficit": "deficit|dry spell"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "weather_index_certificate",
+        "label": "Weather index certificate"
+      },
+      {
+        "type": "land_record",
+        "label": "Land record"
+      }
+    ],
+    "required": [],
+    "byCategory": {},
+    "totalMustMatch": [],
+    "assetIdMustMatch": false
+  },
+  "thresholds": {
+    "fastTrackLimit": 50000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": {
+    "categories": [
+      "excess_rainfall"
+    ]
+  },
+  "recovery": false,
+  "parametric": {
+    "index": "rainfall_mm",
+    "windowDays": 7,
+    "triggers": [
+      {
+        "category": "excess_rainfall",
+        "above": 300,
+        "payoutShare": 0.5,
+        "label": "Heavy rain: over 300 mm in 7 days"
+      },
+      {
+        "category": "excess_rainfall",
+        "above": 450,
+        "payoutShare": 1,
+        "label": "Extreme rain: over 450 mm in 7 days"
+      },
+      {
+        "category": "rainfall_deficit",
+        "below": 5,
+        "payoutShare": 0.3,
+        "label": "Dry spell: under 5 mm in 7 days"
+      }
+    ]
+  },
+  "contracts": [
+    {
+      "number": "CR-9001",
+      "customerId": "CU-51",
+      "customerName": "Sunil Patil",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "covers": [
+        "excess_rainfall",
+        "rainfall_deficit"
+      ],
+      "limit": 15000,
+      "deductible": 0,
+      "region": "Pune",
+      "details": {
+        "plot": "SRV-PUN-114/2",
+        "crop": "soybean",
+        "acres": 3
+      }
+    },
+    {
+      "number": "CR-9002",
+      "customerId": "CU-52",
+      "customerName": "Lata Jadhav",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "covers": [
+        "excess_rainfall",
+        "rainfall_deficit"
+      ],
+      "limit": 20000,
+      "deductible": 0,
+      "region": "Pune",
+      "details": {
+        "plot": "SRV-PUN-207/1",
+        "crop": "sugarcane",
+        "acres": 4
+      }
+    },
+    {
+      "number": "CR-9003",
+      "customerId": "CU-53",
+      "customerName": "Ganesh Shinde",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "covers": [
+        "excess_rainfall",
+        "rainfall_deficit"
+      ],
+      "limit": 12000,
+      "deductible": 0,
+      "region": "Nashik",
+      "details": {
+        "plot": "SRV-NSK-031/4",
+        "crop": "grapes",
+        "acres": 2
+      }
+    },
+    {
+      "number": "CR-9004",
+      "customerId": "CU-54",
+      "customerName": "Asha More",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "covers": [
+        "excess_rainfall",
+        "rainfall_deficit"
+      ],
+      "limit": 18000,
+      "deductible": 0,
+      "region": "Satara",
+      "details": {
+        "plot": "SRV-STR-088/3",
+        "crop": "jowar",
+        "acres": 5
+      }
+    },
+    {
+      "number": "CR-9005",
+      "customerId": "CU-55",
+      "customerName": "Vikas Pawar",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2026-12-31",
+      "covers": [
+        "excess_rainfall"
+      ],
+      "limit": 10000,
+      "deductible": 0,
+      "region": "Pune",
+      "details": {
+        "plot": "SRV-PUN-114/2",
+        "crop": "soybean",
+        "acres": 3
+      }
+    }
+  ],
+  "samples": []
+}

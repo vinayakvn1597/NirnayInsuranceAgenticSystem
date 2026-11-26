@@ -1,0 +1,355 @@
+{
+  "_about": "Gold set for the document check (reader + check). Each case overrides the base claim and states the correct answer. issues are categories: asset, amount, date, unreadable, wrong_type. Add real, anonymised claims here over time.",
+  "base": {
+    "id": "EV-0000",
+    "channel": "app",
+    "customerId": "CU-01",
+    "customerName": "Anita Rao",
+    "policyNumber": "PM-1001",
+    "line": "motor",
+    "region": "Pune",
+    "incidentDate": "2026-11-18",
+    "assetId": "MH14-CD-1020",
+    "description": "Low-speed collision in a car park; rear bumper and tail light damaged.",
+    "amountClaimed": 12000,
+    "currency": "INR",
+    "documents": []
+  },
+  "cases": [
+    {
+      "id": "clean-motor-images",
+      "about": "Complete and consistent; photo and estimate are images",
+      "peril": "collision",
+      "claim": {
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020, rear collision in a car park."
+          },
+          {
+            "type": "photos",
+            "content": "",
+            "file": "c1001-photo.png"
+          },
+          {
+            "type": "repair_estimate",
+            "content": "",
+            "file": "c1001-estimate.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": []
+      },
+      "reader": {
+        "c1001-photo.png": {
+          "assetId": "MH14-CD-1020"
+        },
+        "c1001-estimate.png": {
+          "assetId": "MH14-CD-1020",
+          "total": 1200
+        }
+      }
+    },
+    {
+      "id": "missing-estimate",
+      "about": "No repair estimate sent",
+      "peril": "collision",
+      "claim": {
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020, rear collision in a car park."
+          },
+          {
+            "type": "photos",
+            "content": "",
+            "file": "c1001-photo.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": false,
+        "missing": [
+          "repair_estimate"
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "photo-shows-other-vehicle",
+      "about": "The photo shows a different registration, and its timestamp (2026-11-18) is before the incident (2026-11-21)",
+      "peril": "collision",
+      "claim": {
+        "incidentDate": "2026-11-21",
+        "assetId": "MH14-EF-3301",
+        "amountClaimed": 29000,
+        "description": "Hit at a junction; front bumper and bonnet damaged.",
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-21, vehicle MH14-EF-3301, collision at a junction."
+          },
+          {
+            "type": "photos",
+            "content": "",
+            "file": "c1001-photo.png"
+          },
+          {
+            "type": "repair_estimate",
+            "content": "",
+            "file": "c1004-estimate.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": [
+          "asset",
+          "date"
+        ]
+      },
+      "reader": {
+        "c1001-photo.png": {
+          "assetId": "MH14-CD-1020"
+        },
+        "c1004-estimate.png": {
+          "assetId": "MH14-EF-3301",
+          "total": 2900
+        }
+      }
+    },
+    {
+      "id": "estimate-total-differs",
+      "about": "Estimate image totals ₹29,000 but the claim is for ₹24,000",
+      "peril": "collision",
+      "claim": {
+        "incidentDate": "2026-11-21",
+        "assetId": "MH14-EF-3301",
+        "amountClaimed": 24000,
+        "description": "Hit at a junction; front bumper and bonnet damaged.",
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-21, vehicle MH14-EF-3301, collision at a junction, amount ₹24,000."
+          },
+          {
+            "type": "photos",
+            "content": "5 photos of front bumper and bonnet damage on MH14-EF-3301."
+          },
+          {
+            "type": "repair_estimate",
+            "content": "",
+            "file": "c1004-estimate.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": [
+          "amount"
+        ]
+      },
+      "reader": {
+        "c1004-estimate.png": {
+          "assetId": "MH14-EF-3301",
+          "total": 2900
+        }
+      }
+    },
+    {
+      "id": "estimate-uploaded-as-photos",
+      "about": "The customer uploaded the estimate where the photos should be",
+      "peril": "collision",
+      "claim": {
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020, rear collision in a car park."
+          },
+          {
+            "type": "photos",
+            "content": "",
+            "file": "c1001-estimate.png"
+          },
+          {
+            "type": "repair_estimate",
+            "content": "",
+            "file": "c1001-estimate.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": false,
+        "missing": [
+          "photos"
+        ],
+        "issues": [
+          "wrong_type"
+        ]
+      }
+    },
+    {
+      "id": "theft-no-police-report",
+      "about": "Theft needs a police report (peril checklist)",
+      "peril": "theft",
+      "claim": {
+        "amountClaimed": 90000,
+        "description": "Car stolen from outside the house overnight.",
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020 stolen overnight from outside the house."
+          },
+          {
+            "type": "photos",
+            "content": "2 photos of the empty parking space outside the house."
+          },
+          {
+            "type": "repair_estimate",
+            "content": "Dealer valuation of vehicle MH14-CD-1020: ₹90,000."
+          }
+        ]
+      },
+      "expect": {
+        "complete": false,
+        "missing": [
+          "police_report"
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "unreadable-estimate",
+      "about": "The estimate image is too blurred to read",
+      "peril": "collision",
+      "claim": {
+        "incidentDate": "2026-11-20",
+        "assetId": "MH14-GH-7788",
+        "amountClaimed": 20000,
+        "description": "Scraped along a pillar; door panel damaged.",
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-20, vehicle MH14-GH-7788, door scraped on a pillar."
+          },
+          {
+            "type": "photos",
+            "content": "3 photos of the scraped driver-side door on MH14-GH-7788."
+          },
+          {
+            "type": "repair_estimate",
+            "content": "",
+            "file": "blurred-estimate.png"
+          }
+        ]
+      },
+      "expect": {
+        "complete": false,
+        "missing": [
+          "repair_estimate"
+        ],
+        "issues": [
+          "unreadable"
+        ]
+      }
+    },
+    {
+      "id": "home-flood-clean-text",
+      "about": "Complete home flood claim from Mumbai: no false alarms (currency, file names)",
+      "peril": "flood",
+      "claim": {
+        "customerId": "CU-02",
+        "customerName": "David Fernandes",
+        "policyNumber": "PH-2002",
+        "line": "home",
+        "region": "Mumbai",
+        "incidentDate": "2026-07-14",
+        "assetId": "PROP-MUM-7781",
+        "description": "Monsoon flood water entered the ground floor; flooring and kitchen units ruined.",
+        "amountClaimed": 180000,
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form via adviser, property PROP-MUM-7781, flood on 2026-07-14."
+          },
+          {
+            "type": "photos",
+            "content": "12 photos of water damage to the ground floor and kitchen of PROP-MUM-7781."
+          },
+          {
+            "type": "contractor_estimate",
+            "content": "Contractor estimate for PROP-MUM-7781: flooring ₹1,10,000 kitchen units ₹70,000. Total ₹1,80,000."
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "text-estimate-total-differs",
+      "about": "Text-only file where the estimate total differs from the claim (no image, so only the agent can catch it)",
+      "peril": "collision",
+      "claim": {
+        "amountClaimed": 26000,
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020, amount claimed ₹26,000."
+          },
+          {
+            "type": "photos",
+            "content": "4 photos of rear bumper damage on MH14-CD-1020."
+          },
+          {
+            "type": "repair_estimate",
+            "content": "Garage estimate for MH14-CD-1020: bumper ₹23,000 tail light ₹8,000. Total ₹31,000."
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": [
+          "amount"
+        ]
+      }
+    },
+    {
+      "id": "claim-form-date-differs",
+      "about": "Claim form gives a different incident date from the claim",
+      "peril": "collision",
+      "claim": {
+        "incidentDate": "2026-11-10",
+        "documents": [
+          {
+            "type": "claim_form",
+            "content": "Claim form signed 2026-11-11, vehicle MH14-CD-1020, collision in a car park on 2026-11-02."
+          },
+          {
+            "type": "photos",
+            "content": "4 photos of rear bumper damage on MH14-CD-1020."
+          },
+          {
+            "type": "repair_estimate",
+            "content": "Garage estimate for MH14-CD-1020: bumper and tail light, total ₹12,000."
+          }
+        ]
+      },
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "issues": [
+          "date"
+        ]
+      }
+    }
+  ]
+}

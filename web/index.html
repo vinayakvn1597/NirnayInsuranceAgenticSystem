@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nirnay</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/dashboard"><span class="logo" aria-hidden="true"></span><span id="brand-name">Nirnay</span><span class="badge b-rule" id="who-tag"></span></a>
+    <nav class="nav" id="nav">
+      <a href="#/dashboard" data-view="dashboard">Dashboard</a>
+      <a href="#/inbox" data-view="inbox">Inbox</a>
+      <a href="#/new" data-view="new">New case</a>
+      <a href="#/agents" data-view="agents">Agents <span class="count" id="nav-working" hidden></span></a>
+      <a href="#/ops" data-view="ops">Operations <span class="count" id="nav-param" hidden>weather</span></a>
+      <a href="#/packs" data-view="packs">Packs</a>
+    </nav>
+    <div class="who">
+      <span class="live" id="live" title="Live updates">connecting</span>
+      <span class="mode" id="mode"></span>
+      <select id="role" aria-label="Role">
+        <option>Adjuster</option>
+        <option>SIU</option>
+        <option>Operations</option>
+      </select>
+      <input id="name" aria-label="Your name" placeholder="Your name" size="10">
+      <button id="change-key" title="Sign in with a different API key (another tenant or the operator)">Change key</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

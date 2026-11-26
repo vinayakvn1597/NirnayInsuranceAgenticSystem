@@ -1,0 +1,156 @@
+{
+  "id": "gadget",
+  "name": "Gadget protection",
+  "industry": "insurance",
+  "description": "Phones, laptops and tablets: accidental and liquid damage, theft, breakdown.",
+  "org": "an insurer",
+  "context": "Gadget claims are small and frequent. The serial number or IMEI on the invoice and repair quote must match the claim. Purchase dates must fall before the plan started.",
+  "terms": {
+    "case": "claim",
+    "cases": "claims",
+    "customer": "policyholder",
+    "contract": "protection plan",
+    "contractNumber": "Plan number",
+    "category": "Damage type",
+    "eligibility": "Coverage",
+    "amount": "Amount claimed",
+    "payout": "payment",
+    "handler": "adjuster",
+    "asset": "Serial number or IMEI"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "accidental_damage",
+    "liquid_damage",
+    "theft",
+    "breakdown",
+    "other"
+  ],
+  "categoryHints": {
+    "liquid_damage": "water|liquid|spill|rain",
+    "theft": "stolen|theft|snatch",
+    "breakdown": "stopped working|won.t turn on|dead|fault",
+    "accidental_damage": "dropped|crack|broke|shatter"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "photos",
+        "label": "Photos of the device"
+      },
+      {
+        "type": "purchase_invoice",
+        "label": "Purchase invoice"
+      },
+      {
+        "type": "repair_quote",
+        "label": "Repair quote"
+      },
+      {
+        "type": "police_report",
+        "label": "Police report"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "purchase_invoice"
+    ],
+    "byCategory": {
+      "accidental_damage": [
+        "photos",
+        "repair_quote"
+      ],
+      "liquid_damage": [
+        "photos",
+        "repair_quote"
+      ],
+      "breakdown": [
+        "repair_quote"
+      ],
+      "theft": [
+        "police_report"
+      ]
+    },
+    "totalMustMatch": [
+      "repair_quote"
+    ],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 8000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": false,
+  "contracts": [
+    {
+      "number": "GP-8001",
+      "customerId": "CU-41",
+      "customerName": "Zoya Khan",
+      "status": "active",
+      "start": "2026-06-01",
+      "end": "2027-05-31",
+      "covers": [
+        "accidental_damage",
+        "liquid_damage",
+        "theft"
+      ],
+      "limit": 12000,
+      "deductible": 500
+    },
+    {
+      "number": "GP-8002",
+      "customerId": "CU-42",
+      "customerName": "Rahul Verma",
+      "status": "active",
+      "start": "2026-03-15",
+      "end": "2027-03-14",
+      "covers": [
+        "accidental_damage",
+        "breakdown"
+      ],
+      "limit": 20000,
+      "deductible": 750
+    }
+  ],
+  "samples": [
+    {
+      "channel": "app",
+      "customerId": "CU-41",
+      "customerName": "Zoya Khan",
+      "policyNumber": "GP-8001",
+      "line": "gadget",
+      "region": "Bengaluru",
+      "incidentDate": "2026-11-18",
+      "assetId": "IMEI-356789104455210",
+      "description": "Phone dropped on the pavement; screen shattered.",
+      "amountClaimed": 3200,
+      "currency": "INR",
+      "phone": "+91-98111-40041",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim form signed 2026-11-18 by Zoya Khan, IMEI-356789104455210, accidental damage."
+        },
+        {
+          "type": "purchase_invoice",
+          "content": "Invoice 2026-05-20, Zoya Khan, phone IMEI-356789104455210, ₹11,000."
+        },
+        {
+          "type": "photos",
+          "content": "Photo shows a shattered screen on the phone."
+        },
+        {
+          "type": "repair_quote",
+          "content": "Authorised service centre quote for IMEI-356789104455210: screen replacement ₹3,200."
+        }
+      ]
+    }
+  ]
+}

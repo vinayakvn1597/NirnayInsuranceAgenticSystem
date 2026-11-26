@@ -1,0 +1,122 @@
+[
+  {
+    "id": "C-1001",
+    "channel": "app",
+    "customerId": "CU-01",
+    "customerName": "Anita Rao",
+    "policyNumber": "PM-1001",
+    "line": "motor",
+    "region": "Pune",
+    "incidentDate": "2026-11-18",
+    "assetId": "MH14-CD-1020",
+    "description": "Low-speed collision in a car park; rear bumper and tail light damaged.",
+    "amountClaimed": 12000,
+    "currency": "INR",
+    "documents": [
+      {
+        "type": "claim_form",
+        "content": "Claim form signed 2026-11-18, vehicle MH14-CD-1020."
+      },
+      {
+        "type": "photos",
+        "content": "",
+        "file": "c1001-photo.png"
+      },
+      {
+        "type": "repair_estimate",
+        "content": "",
+        "file": "c1001-estimate.png"
+      }
+    ],
+    "phone": "+91-98500-11223",
+    "payeeAccount": "****1020"
+  },
+  {
+    "id": "C-1002",
+    "channel": "adviser",
+    "customerId": "CU-02",
+    "customerName": "David Fernandes",
+    "policyNumber": "PH-2002",
+    "line": "home",
+    "region": "Mumbai",
+    "incidentDate": "2026-07-14",
+    "assetId": "PROP-MUM-7781",
+    "description": "Monsoon flood water entered the ground floor; flooring and kitchen units ruined.",
+    "amountClaimed": 180000,
+    "currency": "INR",
+    "documents": [
+      {
+        "type": "claim_form",
+        "content": "Claim form via adviser, property PROP-MUM-7781, flood on 2026-07-14."
+      },
+      {
+        "type": "photos",
+        "content": "12 photos of water damage to floor and kitchen."
+      }
+    ],
+    "phone": "+91-99200-77810",
+    "payeeAccount": "****7781"
+  },
+  {
+    "id": "C-1003",
+    "channel": "email",
+    "customerId": "CU-03",
+    "customerName": "Rohan Mehta",
+    "policyNumber": "PM-3003",
+    "line": "motor",
+    "region": "Pune",
+    "incidentDate": "2026-11-05",
+    "assetId": "MH12-AB-4455",
+    "description": "Collision at a junction; front-end damage.",
+    "amountClaimed": 38000,
+    "currency": "INR",
+    "documents": [
+      {
+        "type": "claim_form",
+        "content": "Claim form for MH12-AB-4455, collision 2026-11-05."
+      },
+      {
+        "type": "photos",
+        "content": "3 photos of front-end damage; image metadata mismatch with stated date."
+      },
+      {
+        "type": "repair_estimate",
+        "content": "Estimate ₹38,000 for front bumper, bonnet, headlight."
+      }
+    ],
+    "phone": "+91-90110-34560",
+    "payeeAccount": "****4417"
+  },
+  {
+    "id": "C-1004",
+    "channel": "app",
+    "customerId": "CU-04",
+    "customerName": "Sameer Kulkarni",
+    "policyNumber": "PM-4004",
+    "line": "motor",
+    "region": "Pune",
+    "incidentDate": "2026-11-21",
+    "assetId": "MH14-EF-3301",
+    "description": "Hit from behind at a signal; rear bumper and tail light damaged.",
+    "amountClaimed": 24000,
+    "currency": "INR",
+    "phone": "+91-90110-34560",
+    "payeeAccount": "****5502",
+    "documents": [
+      {
+        "type": "claim_form",
+        "content": "Claim form signed 2026-11-21, vehicle MH14-EF-3301."
+      },
+      {
+        "type": "photos",
+        "content": "",
+        "file": "c1001-photo.png"
+      },
+      {
+        "type": "repair_estimate",
+        "content": "",
+        "file": "c1004-estimate.png"
+      }
+    ]
+  }
+]

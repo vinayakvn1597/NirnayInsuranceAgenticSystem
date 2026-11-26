@@ -1,0 +1,163 @@
+{
+  "id": "logistics",
+  "name": "Freight damage and loss",
+  "industry": "logistics",
+  "description": "Shippers' claims for goods damaged, lost or short-delivered in transit.",
+  "org": "a logistics company",
+  "context": "Freight claims are raised by shippers against a consignment. The consignment note, invoice and proof of delivery must agree on the goods, quantities and values. Liability is capped by the declared value. If a subcontracted carrier handled the damaged leg, the claim can be recovered from it.",
+  "terms": {
+    "case": "freight claim",
+    "cases": "freight claims",
+    "customer": "shipper",
+    "contract": "consignment",
+    "contractNumber": "Consignment note number",
+    "asset": "Package id",
+    "category": "Loss type",
+    "eligibility": "Liability",
+    "amount": "Amount claimed",
+    "payout": "compensation",
+    "handler": "claims officer"
+  },
+  "money": true,
+  "currency": "INR",
+  "categories": [
+    "damaged_in_transit",
+    "lost",
+    "short_delivery",
+    "delayed",
+    "other"
+  ],
+  "categoryHints": {
+    "lost": "lost|never delivered|missing consignment",
+    "short_delivery": "short|fewer|only \\d+ of",
+    "delayed": "late|delay",
+    "damaged_in_transit": "damag|broken|crushed|wet"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "claim_form",
+        "label": "Claim form"
+      },
+      {
+        "type": "commercial_invoice",
+        "label": "Commercial invoice"
+      },
+      {
+        "type": "proof_of_delivery",
+        "label": "Proof of delivery"
+      },
+      {
+        "type": "photos",
+        "label": "Photos of the goods"
+      },
+      {
+        "type": "packing_list",
+        "label": "Packing list"
+      }
+    ],
+    "required": [
+      "claim_form",
+      "commercial_invoice"
+    ],
+    "byCategory": {
+      "damaged_in_transit": [
+        "photos",
+        "proof_of_delivery"
+      ],
+      "lost": [
+        "packing_list"
+      ],
+      "short_delivery": [
+        "proof_of_delivery",
+        "packing_list"
+      ]
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 10000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": {
+    "categories": [
+      "damaged_in_transit",
+      "lost"
+    ]
+  },
+  "recovery": true,
+  "contracts": [
+    {
+      "number": "CN-55001",
+      "customerId": "CU-101",
+      "customerName": "Sahyadri Exports",
+      "status": "active",
+      "start": "2026-11-12",
+      "end": "2026-12-12",
+      "covers": [
+        "damaged_in_transit",
+        "lost",
+        "short_delivery"
+      ],
+      "limit": 60000,
+      "deductible": 1000,
+      "details": {
+        "route": "Pune to Chennai",
+        "carrier": "Southline Freight (subcontractor) on the Bengaluru-Chennai leg"
+      }
+    },
+    {
+      "number": "CN-55002",
+      "customerId": "CU-102",
+      "customerName": "Urban Threads",
+      "status": "active",
+      "start": "2026-11-15",
+      "end": "2026-12-15",
+      "covers": [
+        "damaged_in_transit",
+        "lost"
+      ],
+      "limit": 25000,
+      "deductible": 500,
+      "details": {
+        "route": "Mumbai to Delhi"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "email",
+      "customerId": "CU-101",
+      "customerName": "Sahyadri Exports",
+      "policyNumber": "CN-55001",
+      "line": "logistics",
+      "region": "Chennai",
+      "incidentDate": "2026-11-18",
+      "assetId": "PKG-CN55001-07",
+      "description": "Two of eight cartons of glassware arrived crushed and broken.",
+      "amountClaimed": 7600,
+      "currency": "INR",
+      "phone": "+91-98111-10101",
+      "documents": [
+        {
+          "type": "claim_form",
+          "content": "Claim 2026-11-19, Sahyadri Exports, consignment CN-55001, package PKG-CN55001-07, 2 of 8 cartons damaged."
+        },
+        {
+          "type": "commercial_invoice",
+          "content": "Invoice SE-1188, glassware, 8 cartons, ₹30,400 (₹3,800 per carton)."
+        },
+        {
+          "type": "proof_of_delivery",
+          "content": "POD 2026-11-18 Chennai: 8 cartons received, remark: 2 cartons crushed."
+        },
+        {
+          "type": "photos",
+          "content": "Photos show two crushed cartons with broken glassware, labels PKG-CN55001-07."
+        }
+      ]
+    }
+  ]
+}

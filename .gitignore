@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/store/
+data/files/uploads/
+data/store-test/
+data/tenants.json
+.DS_Store
+data/store-usd-backup/
+claims-test-pack/
+# Client requirements document: kept out of the public repo
+AI Claims Harness Requirements and Build Plan.docx

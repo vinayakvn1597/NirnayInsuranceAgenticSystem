@@ -1,0 +1,152 @@
+{
+  "id": "motor-proposal",
+  "name": "Motor proposals (underwriting)",
+  "industry": "insurance",
+  "description": "New motor policy proposals: checks the documents and decides whether to issue, before any premium is taken.",
+  "org": "an insurer",
+  "context": "Underwriting checks a proposal before a policy is issued. The registration certificate, driving licence and any previous policy must name the same person and vehicle as the proposal. A previous policy with claims must be disclosed. Nothing is paid; the outcome is to issue the policy or not.",
+  "terms": {
+    "case": "proposal",
+    "cases": "proposals",
+    "customer": "applicant",
+    "contract": "quote",
+    "contractNumber": "Quote number",
+    "asset": "Vehicle registration",
+    "category": "Proposal type",
+    "eligibility": "Eligibility",
+    "amount": "Insured value",
+    "payout": "approval",
+    "handler": "underwriter"
+  },
+  "money": false,
+  "currency": "INR",
+  "categories": [
+    "new_policy",
+    "renewal",
+    "transfer",
+    "other"
+  ],
+  "categoryHints": {
+    "renewal": "renew",
+    "transfer": "transfer|bought (it )?second.?hand|used car",
+    "new_policy": "new car|new policy|first policy"
+  },
+  "documents": {
+    "types": [
+      {
+        "type": "proposal_form",
+        "label": "Proposal form"
+      },
+      {
+        "type": "registration_certificate",
+        "label": "Registration certificate (RC)"
+      },
+      {
+        "type": "driving_licence",
+        "label": "Driving licence"
+      },
+      {
+        "type": "previous_policy",
+        "label": "Previous policy"
+      },
+      {
+        "type": "inspection_photos",
+        "label": "Inspection photos"
+      }
+    ],
+    "required": [
+      "proposal_form",
+      "registration_certificate",
+      "driving_licence"
+    ],
+    "byCategory": {
+      "renewal": [
+        "previous_policy"
+      ],
+      "transfer": [
+        "previous_policy",
+        "inspection_photos"
+      ],
+      "new_policy": []
+    },
+    "totalMustMatch": [],
+    "assetIdMustMatch": true
+  },
+  "thresholds": {
+    "fastTrackLimit": 150000,
+    "siuThreshold": 0.7,
+    "reviewThreshold": 0.3
+  },
+  "catEvent": null,
+  "recovery": false,
+  "contracts": [
+    {
+      "number": "Q-7001",
+      "customerId": "CU-61",
+      "customerName": "Farah Sheikh",
+      "status": "active",
+      "start": "2026-11-01",
+      "end": "2026-12-31",
+      "covers": [
+        "new_policy",
+        "renewal",
+        "transfer"
+      ],
+      "limit": 300000,
+      "deductible": 0,
+      "details": {
+        "quotedPremium": 6400
+      }
+    },
+    {
+      "number": "Q-7002",
+      "customerId": "CU-62",
+      "customerName": "Omkar Joshi",
+      "status": "active",
+      "start": "2026-11-10",
+      "end": "2026-12-31",
+      "covers": [
+        "renewal"
+      ],
+      "limit": 250000,
+      "deductible": 0,
+      "details": {
+        "quotedPremium": 5200
+      }
+    }
+  ],
+  "samples": [
+    {
+      "channel": "portal",
+      "customerId": "CU-62",
+      "customerName": "Omkar Joshi",
+      "policyNumber": "Q-7002",
+      "line": "motor-proposal",
+      "region": "Pune",
+      "incidentDate": "2026-11-20",
+      "assetId": "MH12-TU-4410",
+      "description": "Renewal of my car policy; previous insurer was different. No claims last year.",
+      "amountClaimed": 120000,
+      "currency": "INR",
+      "phone": "+91-98111-60062",
+      "documents": [
+        {
+          "type": "proposal_form",
+          "content": "Proposal form 2026-11-20, Omkar Joshi, vehicle MH12-TU-4410, insured value ₹1,20,000 renewal, no claims declared."
+        },
+        {
+          "type": "registration_certificate",
+          "content": "RC: MH12-TU-4410, owner Omkar Joshi, registered 2021-03-02."
+        },
+        {
+          "type": "driving_licence",
+          "content": "Driving licence MH12 2015 0042211, Omkar Joshi, valid to 2035-07-01."
+        },
+        {
+          "type": "previous_policy",
+          "content": "Previous policy 2025-11-21 to 2026-11-20, Omkar Joshi, MH12-TU-4410, claims: none."
+        }
+      ]
+    }
+  ]
+}
